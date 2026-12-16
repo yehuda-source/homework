@@ -1,11 +1,11 @@
 
 
-export default function Exchange({result}) {
+export default function Exchange({amount, fullFirst, fullLast, total}) {
 
   if(result){
   return (
     <div>
-      <p> The exchange is </p><h1>{result.amount} {result.fullFirst} is {formatTotal(result.total)} {result.fullLast}</h1>
+      <p> The exchange is </p><h1>{amount} {fullFirst} is {formatTotal(total)} {fullLast}</h1>
     </div>
   )
 }

@@ -41,7 +41,7 @@ function App() {
 		const exchangedResult = (findExchangeAmount(result, amount))
 	return (
 		<>
-		<header>Currency Exchange Rate</header>
+		<header><h1>Currency Exchange Rate</h1></header>
 			<form>
 				<div>
 					<label htmlFor="amount">amount: </label>
@@ -62,7 +62,7 @@ function App() {
 						onChange={(e) => setFirstCurrency(e.target.value)}
 					/> */}
 					<select onChange={(e) => setFirstCurrency(e.target.value)} disabled={readonly}>
-						{currencies && Object.entries(currencies)?.map((c, index) => (
+						{currencies && Object.entries(currencies)?.map((c) => (
 							<option key={c[0].toLowerCase()} value={c[0].toLowerCase()} cur={c[1]}>
 								{c[1]}
 							</option>
@@ -78,7 +78,8 @@ function App() {
 						onChange={(e) => setSecondCurrency(e.target.value)}
 					/> */}
 					<select onChange={(e) => setSecondCurrency(e.target.value)} disabled={readonly}>
-						{currencies && Object.entries(currencies)?.map((c, index) => (
+						<option hidden>to</option>
+						{currencies && Object.entries(currencies)?.map((c) => (
 							<option key={c[0].toLowerCase()} value={c[0].toLowerCase()} cur={c[1]}>
 								{c[1]}
 							</option>
