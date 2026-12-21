@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html, body{
+            overflow: hidden;
+        }
+        body{
+            display: flex;
+            
+        }
+    aside{
+        width: 30%;
+        
+        overflow-y: auto;
+        flex-shrink: 0;
+        height: 100vh;
+        box-sizing: border-box;
+    }
+    #area{
+        flex: 1 1 70%;
+       position: relative;
+    }
+        </style>
+</head>
+<body>
+    <aside id="partPicker"><form id="saveForm"><input placeholder="name" id="savedNameInput" required/><button type="submit" id="saveButton">save your potato head</button></form><select id="saveLoader"><option disabled></option></select></aside>
+    <div id="area"></div>
+    <script src="scripts/pH.js" type="module"></script>
+</body>
+</html>
