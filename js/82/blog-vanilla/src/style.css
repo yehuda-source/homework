@@ -65,20 +65,24 @@ h1 {
   font-size: 56px;
   letter-spacing: -1.68px;
   margin: 32px 0;
+
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 20px 0;
   }
 }
+
 h2 {
   font-size: 24px;
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
+
   @media (max-width: 1024px) {
     font-size: 20px;
   }
 }
+
 p {
   margin: 0;
 }
@@ -111,6 +115,7 @@ code {
   &:hover {
     border-color: var(--accent-border);
   }
+
   &:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -142,8 +147,7 @@ code {
     z-index: 1;
     top: 34px;
     height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
   }
 
   .vite {
@@ -151,8 +155,7 @@ code {
     top: 107px;
     height: 26px;
     width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
   }
 }
 
@@ -187,9 +190,10 @@ code {
   border-top: 1px solid var(--border);
   text-align: left;
 
-  & > div {
+  &>div {
     flex: 1 1 0;
     padding: 32px;
+
     @media (max-width: 1024px) {
       padding: 24px 20px;
     }
@@ -242,6 +246,7 @@ code {
     &:hover {
       box-shadow: var(--shadow);
     }
+
     .button-icon {
       height: 18px;
       width: 18px;
@@ -268,6 +273,7 @@ code {
 #spacer {
   height: 88px;
   border-top: 1px solid var(--border);
+
   @media (max-width: 1024px) {
     height: 48px;
   }
@@ -289,8 +295,203 @@ code {
     left: 0;
     border-left-color: var(--border);
   }
+
   &::after {
     right: 0;
     border-right-color: var(--border);
+  }
+}
+
+/* ---------- general ---------- */
+#root {
+  text-align: left;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1em;
+  color: var(--text-h);
+}
+
+/* ---------- bloggers table ---------- */
+table {
+  width: min(100% - 32px, 1000px);
+  margin: 32px auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* vanilla: main.js sets display: block, which stops the columns filling the table */
+table[style*='block'] {
+  display: table !important;
+}
+
+th,
+td {
+  padding: 16px 20px;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+thead th {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* vanilla rows are directly in the table, react rows are in a tbody */
+table>tr,
+tbody>tr {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+table>tr:hover,
+tbody>tr:hover {
+  background: var(--accent-bg);
+}
+
+table>tr>*,
+tbody>tr>* {
+  border-top: 1px solid var(--border);
+}
+
+table>tr> :first-child,
+tbody>tr> :first-child {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+td a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- selected user (react: #userInfo, vanilla: the cloned tr) ---------- */
+#userInfo,
+ol>tr {
+  display: block;
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+}
+
+#userInfo {
+  width: min(100% - 32px, 760px);
+  margin: 24px auto 0;
+}
+
+#userInfo>*,
+ol>tr>th {
+  display: block;
+  padding: 0;
+}
+
+#userInfo> :first-child,
+ol>tr> :first-child {
+  margin-bottom: 12px;
+  color: var(--text-h);
+  font-size: 1.6em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#userInfo> :last-child,
+ol>tr> :last-child {
+  margin-top: 12px;
+  color: var(--accent);
+}
+
+/* ---------- posts ---------- */
+ol {
+  width: min(100% - 32px, 760px);
+  margin: 24px auto;
+  padding: 0;
+  list-style: none;
+}
+
+ol>li {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+ol h2::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---------- buttons ---------- */
+button {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: var(--accent-bg);
+}
+
+button:focus-visible,
+td a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* vanilla only: lines the button up with the posts */
+#homeButton {
+  margin: 24px max(16px, calc((100% - 760px) / 2)) 0;
+}
+
+/* ---------- comments (vanilla: li, react: p) ---------- */
+ol ul {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ol ul>* {
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent-border);
+  border-radius: 0 8px 8px 0;
+  background: var(--code-bg);
+  font-size: 0.9em;
+}
+
+/* ---------- error message (react) ---------- */
+[role='alert'] {
+  margin: 32px auto;
+  color: #e5484d;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+
+  th,
+  td {
+    padding: 10px;
+    font-size: 0.85em;
+  }
+
+  ol>li,
+  #userInfo,
+  ol>tr {
+    padding: 16px;
   }
 }

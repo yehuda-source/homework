@@ -3,6 +3,9 @@ import "./style.css";
 const bloggersTable = document.querySelector("#bloggers");
 const placeholderBaseUrl = "https://jsonplaceholder.typicode.com/";
 const postsList = document.querySelector("#postsList");
+const homeButton = document.querySelector('#homeButton');
+let users = [];
+
 
 const usersUrl = "users/";
 async function fetchJson(url) {
@@ -19,8 +22,9 @@ async function fetchJson(url) {
 }
 async function fillUsers() {
 	postsList.style.display = "none";
+	homeButton.style.display = 'none'
 	postsList.replaceChildren();
-	const users = await fetchJson(`${placeholderBaseUrl}${usersUrl}`);
+	users = await fetchJson(`${placeholderBaseUrl}${usersUrl}`);
 
 	console.log(users);
 	if (!users) {
@@ -32,22 +36,35 @@ async function fillUsers() {
 			handleUserClick(e);
 		});
 		userTr.userId = user.id;
-		console.log(userTr.userId);
+
 		userTr.innerHTML = `<th>${user.name}</th>
     <th><h3>${user.company.name}</h3>
     <div>${user.company.catchPhrase}</div>
     <div>${user.company.bs}</div></th>
-    <th>${user.website}</th>`;
+    <th><a href = "https://${user.website}">${user.website}</a></th>`;
 
 		bloggersTable.appendChild(userTr);
 	});
+	bloggersTable.style.display = 'block'
 }
 async function handleUserClick(e) {
+	if (e.target.closest('a')) {
+		return
+	}
 	bloggersTable.style.display = "none";
+
 	bloggersTable.replaceChildren(bloggersTable.firstElementChild);
-	const clonedTr = e.currentTarget.cloneNode(true);
-	postsList.appendChild(clonedTr);
+
 	const userId = e.currentTarget.userId;
+	const user = users.find(user => user.id === userId)
+	const div = document.createElement('div');
+	div.innerHTML = `<div id="userInfo">
+        <div>${user.name}</div>
+        <section><h3>${user.company?.name}</h3>
+            <div>{user.company?.catchPhrase}</div>
+            <div>${user.company?.bs}</div></section>
+        <a href="https://${user.website}">${user.website}</a></div>`
+	postsList.appendChild(div)
 	console.log(userId);
 
 	const posts = await fetchJson(`${placeholderBaseUrl}posts?userId=${userId}`);
@@ -71,9 +88,11 @@ async function handleUserClick(e) {
 		button.addEventListener("click", (e) => {
 			toggleCommentsDisplay(e);
 		});
+
 		li.appendChild(button);
 		postsList.appendChild(li);
 	});
+	homeButton.style.display = 'block'
 	postsList.style.display = "block";
 }
 function toggleCommentsDisplay(e) {
@@ -112,6 +131,10 @@ async function loadComments(id) {
 function hideComments(id) {
 	document.querySelector(`#comments${id}`).remove();
 }
+
+homeButton.addEventListener('click', () => {
+	fillUsers();
+})
 fillUsers();
 
 //todo
